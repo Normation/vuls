@@ -1340,10 +1340,9 @@ func walkPkgCriteria(e ecosystemTypes.Ecosystem, sourceID sourceTypes.SourceID, 
 					continue
 				}
 
-				fcn, err := filterCriterion(e, scanned, cn)
-				if err != nil {
-					return nil, nil, false, xerrors.Errorf("Failed to filter criterion. err: %w", err)
-				}
+				// Rudder: keep every installed kernel, not only the running one, so that the vulnerabilities
+				// of kernels installed but not running are reported, as for the other distributions
+				fcn := cn
 
 				switch fcn.Criterion.Version.Package.Type {
 				case vcPackageTypes.PackageTypeBinary, vcPackageTypes.PackageTypeSource:

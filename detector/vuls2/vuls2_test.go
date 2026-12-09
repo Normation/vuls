@@ -6239,6 +6239,12 @@ func Test_postConvert(t *testing.T) {
 							FixedIn:      "5.15.0-70.77",
 							VersionFound: "5.15.0-69.76",
 						},
+						{
+							Name:         "linux-image-5.15.0-33-generic",
+							NotFixedYet:  false,
+							FixedIn:      "5.15.0-70.77",
+							VersionFound: "5.15.0-33.34",
+						},
 					},
 					CveContents: models.CveContents{
 						models.UbuntuAPI: []models.CveContent{
@@ -6288,6 +6294,12 @@ func Test_postConvert(t *testing.T) {
 							FixedIn:      "5.15.0-70.77",
 							VersionFound: "5.15.0-69.76",
 						},
+						{
+							Name:         "linux-image-5.15.0-33-generic",
+							NotFixedYet:  false,
+							FixedIn:      "5.15.0-70.77",
+							VersionFound: "5.15.0-33.34",
+						},
 					},
 					CveContents: models.CveContents{
 						models.UbuntuAPI: []models.CveContent{
@@ -6310,6 +6322,43 @@ func Test_postConvert(t *testing.T) {
 								LastModified: time.Date(1000, time.January, 1, 0, 0, 0, 0, time.UTC),
 								Optional: map[string]string{
 									"vuls2-sources": "[{\"root_id\":\"CVE-2025-0006\",\"source_id\":\"ubuntu-cve-tracker\",\"segment\":{\"ecosystem\":\"ubuntu:22.04\",\"tag\":\"jammy_low\"}}]",
+								},
+							},
+						},
+					},
+				},
+				"CVE-2025-0007": {
+					CveID:       "CVE-2025-0007",
+					Confidences: models.Confidences{models.UbuntuAPIMatch},
+					AffectedPackages: models.PackageFixStatuses{
+						{
+							Name:         "linux-image-5.15.0-33-generic",
+							NotFixedYet:  false,
+							FixedIn:      "5.15.0-69.76",
+							VersionFound: "5.15.0-33.34",
+						},
+					},
+					CveContents: models.CveContents{
+						models.UbuntuAPI: []models.CveContent{
+							{
+								Type:          models.UbuntuAPI,
+								CveID:         "CVE-2025-0007",
+								Title:         "title",
+								Summary:       "description",
+								Cvss2Severity: "low",
+								Cvss3Severity: "low",
+								SourceLink:    "https://ubuntu.com/security/CVE-2025-0007",
+								References: []models.Reference{
+									{
+										Link:   "https://www.cve.org/CVERecord?id=CVE-2025-0007",
+										Source: "CVE",
+										RefID:  "CVE-2025-0007",
+									},
+								},
+								Published:    time.Date(2025, 1, 1, 0, 0, 0, 0, time.UTC),
+								LastModified: time.Date(1000, time.January, 1, 0, 0, 0, 0, time.UTC),
+								Optional: map[string]string{
+									"vuls2-sources": "[{\"root_id\":\"CVE-2025-0007\",\"source_id\":\"ubuntu-cve-tracker\",\"segment\":{\"ecosystem\":\"ubuntu:22.04\",\"tag\":\"jammy_low\"}}]",
 								},
 							},
 						},
