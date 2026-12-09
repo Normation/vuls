@@ -21,17 +21,20 @@ REVISION := $(shell git rev-parse --short HEAD)
 BUILDTIME := $(shell date "+%Y%m%d_%H%M%S")
 LDFLAGS := -X 'github.com/future-architect/vuls/config.Version=$(VERSION)' -X 'github.com/future-architect/vuls/config.Revision=build-$(BUILDTIME)_$(REVISION)'
 GO_WINDOWS := GOOS=windows GOARCH=amd64 $(GO)
+# Rudder: distinct name so it can live next to the v2 vuls
+BINARY := vuls-v3
+INSTALL_DIR := $(or $(shell go env GOBIN),$(shell go env GOPATH)/bin)
 
 all: build test
 
 build: ./cmd/vuls/main.go
-	$(GO) build -a -trimpath -ldflags "$(LDFLAGS)" -o vuls ./cmd/vuls
+	$(GO) build -a -trimpath -ldflags "$(LDFLAGS)" -o $(BINARY) ./cmd/vuls
 
 build-windows: ./cmd/vuls/main.go
-	$(GO_WINDOWS) build -a -trimpath -ldflags " $(LDFLAGS)" -o vuls.exe ./cmd/vuls
+	$(GO_WINDOWS) build -a -trimpath -ldflags " $(LDFLAGS)" -o $(BINARY).exe ./cmd/vuls
 
 install: ./cmd/vuls/main.go
-	$(GO) install -a -trimpath -ldflags "$(LDFLAGS)" ./cmd/vuls
+	$(GO) build -a -trimpath -ldflags "$(LDFLAGS)" -o $(INSTALL_DIR)/$(BINARY) ./cmd/vuls
 
 build-scanner: ./cmd/scanner/main.go 
 	$(GO) build -tags=scanner -a -trimpath -ldflags "$(LDFLAGS)" -o vuls ./cmd/scanner

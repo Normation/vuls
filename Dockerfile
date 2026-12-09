@@ -22,11 +22,11 @@ RUN apk add --no-cache \
         nmap \
     && mkdir -p $WORKDIR $LOGDIR
 
-COPY --from=builder /go/bin/vuls /usr/local/bin/
+COPY --from=builder /go/bin/vuls-v3 /usr/local/bin/
 
 VOLUME ["$WORKDIR", "$LOGDIR"]
 WORKDIR $WORKDIR
 ENV PWD $WORKDIR
 
-ENTRYPOINT ["vuls"]
+ENTRYPOINT ["vuls-v3"]
 CMD ["--help"]

@@ -28,7 +28,7 @@ builds:
   - -trimpath
   ldflags: 
   - -s -w -X github.com/future-architect/vuls/config.Version={{.Version}} -X github.com/future-architect/vuls/config.Revision={{.Commit}}-{{ .CommitDate }}
-  binary: vuls
+  binary: vuls-v3
 
 - id: vuls-scanner
   env:

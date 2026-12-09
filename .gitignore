@@ -18,6 +18,7 @@ dist/
 .idea
 vuls.*
 vuls
+vuls-v3
 !cmd/vuls
 /future-vuls
 /trivy-to-vuls
